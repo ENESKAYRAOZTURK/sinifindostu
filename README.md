@@ -1,75 +1,186 @@
-[![DOI](https://zenodo.org/badge/271256565.svg)](https://zenodo.org/doi/10.5281/zenodo.10524977)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System/blob/master/LICENSE)
-[![Code Coverage](https://codecov.io/gh/NCSU-Fall-2022-SE-Project-Team-11/XpensAuditor---Group-11/branch/master/graphs/badge.svg)](https://codecov.io)
-![GitHub contributors](https://img.shields.io/badge/Contributors-1-brightgreen)
-[![Documentation Status](https://readthedocs.org/projects/ansicolortags/badge/?version=latest)](https://github.com/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System/edit/master/README.md)
-![GitHub release (latest by date)](https://img.shields.io/github/v/release/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System)
-![GitHub issues](https://img.shields.io/github/issues/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System)
-![GitHub closed issues](https://img.shields.io/github/issues-closed/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System)
-[![GitHub Repo Size](https://img.shields.io/github/repo-size/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System.svg)](https://img.shields.io/github/repo-size/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System.svg)
-[![GitHub last commit](https://img.shields.io/github/last-commit/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System)](https://github.com/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System/commits/master)
-![GitHub language count](https://img.shields.io/github/languages/count/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System)
-[![Commit Acitivity](https://img.shields.io/github/commit-activity/m/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System)](https://github.com/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System)
-[![Code Size](https://img.shields.io/github/languages/code-size/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System)](mpp-backend)
-![GitHub forks](https://img.shields.io/github/forks/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System?style=social)
-![GitHub stars](https://img.shields.io/github/stars/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System?style=social)
-![GitHub watchers](https://img.shields.io/github/watchers/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System?style=social)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-27338e?style=flat&logo=opencv&logoColor=white)
+![Keras](https://img.shields.io/badge/Keras-D00000?style=flat&logo=keras&logoColor=white)
 
-# Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System
-Computer Vision module for detecting emotion, age and gender of a person in any given image, video or real time webcam. A custom VGG16 model was developed and trained on open source facial datasets downloaded from Kaggle and IMDB. OpenCV,dlib &amp; keras were used to aid facial detection and video processing. The final system can detect the emotion, age and gender of people in any given image, video or real time webcam.
+# Deep Surveillance Monitor - Facial Emotion, Age & Gender Recognition System
 
-<details>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li><a href="#system-description-and-functions">System Description and Functions</a></li>
-    <li><a href="#built-with">Built With</a></li>
-    <li><a href="#installation">Installation</a></li>
-    <li><a href="#authors">Authors</a></li>
-    <li><a href="#links">Links</a></li>
-  </ol>
-</details>
+A comprehensive computer vision system for detecting emotion, age, and gender of people in images, videos, or real-time webcam feeds. This system leverages deep learning models trained on large-scale facial datasets to provide accurate facial attribute recognition.
 
-# System Description and Functions
-Computer Vision module for detecting emotion, age and gender of a person in any given image, video or real time webcam. A custom VGG16 model was developed and trained on open source facial datasets downloaded from Kaggle and IMDB. OpenCV,dlib &amp; keras were used to aid facial detection and video processing. It can detect the emotion, age and gender of people in any given image, video or real time webcam.
+## 🎯 Features
 
-### Detect Emotion, Age, Gender in Any Image!
-<img width="600px" src="https://github.com/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System/blob/master/output_images/meet.jpg">
+- **Real-time Facial Detection**: Detect faces in images, videos, and webcam streams
+- **Emotion Recognition**: Classify emotions (Happy, Sad, Angry, Surprised, Neutral, etc.)
+- **Age Estimation**: Predict age groups of detected faces
+- **Gender Classification**: Identify gender (Male/Female)
+- **Multi-format Support**: Works with images (JPG, PNG), videos (MP4), and live webcam
+- **Fast Inference**: Optimized models for real-time processing
+- **Jupyter Notebook Interface**: Easy-to-use notebook for experimentation
 
-### Detect Emotion, Age, Gender in Any Video!
-<img width="600px" src="https://github.com/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System/blob/master/output_video1.gif">
+## 📋 Table of Contents
 
-### Detect Emotion, Age, Gender in Webcam!
-<img width="300px" src="https://github.com/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System/blob/master/output_images/output_webcam_011724.png">
+- [Features](#-features)
+- [Installation](#-installation)
+- [Usage](#-usage)
+- [Project Structure](#-project-structure)
+- [Technologies](#-technologies)
+- [Model Architecture](#-model-architecture)
+- [License](#-license)
 
-## Built With
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-E34F26?style=for-the-badge&logo=jupyter&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-navy?style=for-the-badge&logo=opencv&logoColor=white)
-![Keras](https://img.shields.io/badge/Keras-red?style=for-the-badge&logo=keras&logoColor=white)
-![Numpy](https://img.shields.io/badge/Numpy-blue?style=for-the-badge&logo=numpy&logoColor=white)
-![Dlib](https://img.shields.io/badge/Dlib-green?style=for-the-badge&logo=dlib&logoColor=white)
+## 💻 Installation
 
-## Installation
-1. Install Python and Jupyter studio
-2. Clone repo, cd into it and open the ```Age, Gender with Emotion.ipynb``` notebook in Jupyter.
+### Prerequisites
 
-## Authors
-### Kaushik Jadhav
-<ul>
-<li>Github: https://github.com/kaushikjadhav01</li>
-<li>Medium: https://medium.com/@kaushikjadhav01</li>
-<li>LinkedIn: https://www.linkedin.com/in/kaushikjadhav01/</li>
-<li>Portfolio: http://kajadhav.me/</li>
-<li>Linked In: https://www.linkedin.com/in/kajadhav/
-<li>Dev.to: https://dev.to/kaushikjadhav01
-<li>Codesignal: https://app.codesignal.com/profile/kaushik_j_vtc
-<li>Google Scholar: https://scholar.google.com/citations?user=iRYcFi0AAAAJ
-<li>Daily.dev: https://app.daily.dev/kaushikjadhav01
-<li>Google devs: https://developers.google.com/profile/u/kaushikjadhav01
-<li>Stack Overflow: https://stackoverflow.com/users/21890981/kaushik-jadhav
-</ul>
+- Python 3.7+
+- pip or conda
 
-## Links
-* [Report](https://github.com/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System/blob/master/Team_4_Proj_C1_Technical_Report.pdf)
-* [Issue tracker](https://github.com/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System/issues)
-* [Source code](https://github.com/kaushikjadhav01/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System)
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/yourusername/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System.git
+cd Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System
+```
+
+### Step 2: Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Required Packages
+
+- **keras**: Deep learning framework
+- **opencv-python**: Computer vision library
+- **numpy**: Numerical computing
+- **dlib**: Face detection and landmark detection
+
+## 🚀 Usage
+
+### Option 1: Jupyter Notebook (Recommended for Beginners)
+
+```bash
+jupyter notebook "Age, Gender with Emotion.ipynb"
+```
+
+This notebook provides an interactive interface to:
+- Load and preprocess images
+- Run inference on faces
+- Visualize results with bounding boxes and labels
+
+### Option 2: Command Line Scripts
+
+#### Process a Single Image
+
+```bash
+python app.py --image path/to/image.jpg
+```
+
+#### Process a Video
+
+```bash
+python surveillance_system.py --video path/to/video.mp4
+```
+
+#### Real-time Webcam Processing
+
+```bash
+python surveillance_system.py --webcam
+```
+
+### Option 3: Direct Python Script
+
+```python
+from surveillance_system import EmotionAgeGenderDetector
+
+detector = EmotionAgeGenderDetector()
+results = detector.detect_from_image('image.jpg')
+
+for face in results:
+    print(f"Emotion: {face['emotion']}")
+    print(f"Age: {face['age']}")
+    print(f"Gender: {face['gender']}")
+```
+
+## 📁 Project Structure
+
+```
+.
+├── Age, Gender with Emotion.ipynb    # Main Jupyter notebook
+├── app.py                            # Flask app for web interface
+├── surveillance_system.py            # Main detection system
+├── wide_resnet.py                    # Wide ResNet model implementation
+├── inspect_model.py                  # Model inspection utilities
+├── images/                           # Sample images for testing
+├── output_images/                    # Output results with annotations
+├── videos/                           # Sample videos for testing
+├── model/                            # Pre-trained models
+│   └── emotion_little_vgg_2.h5      # VGG emotion model
+├── pretrained_models/                # Additional pre-trained weights
+├── requirements.txt                  # Python dependencies
+├── LICENSE                           # MIT License
+└── README.md                         # This file
+```
+
+## 🛠️ Technologies
+
+### Core Libraries
+
+- **OpenCV (cv2)**: Real-time computer vision
+- **Keras/TensorFlow**: Deep learning models
+- **NumPy**: Numerical operations
+- **dlib**: Face detection using CNN/traditional methods
+
+### Models Used
+
+- **VGG16-based CNN**: For emotion classification
+- **Custom Deep Learning Models**: Optimized for age and gender detection
+- **dlib Face Detector**: Robust face detection
+
+## 🧠 Model Architecture
+
+### Emotion Recognition Model
+- Custom VGG16 variant
+- Trained on FER2013 and IMDB datasets
+- Input: 48x48 grayscale images
+- Output: 7 emotion classes
+
+### Age and Gender Models
+- Deep CNN architecture
+- Trained on large-scale facial datasets
+- Input: 224x224 RGB images
+- Output: Age groups and binary gender classification
+
+## 📊 Sample Results
+
+### Image Processing
+The system can process images and mark detected faces with:
+- Bounding boxes around faces
+- Emotion labels with confidence scores
+- Predicted age and gender
+
+### Video Processing
+Real-time processing of video files with frame-by-frame analysis
+
+### Webcam Stream
+Live detection from webcam with overlay of predictions
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- Original author: Kaushik Jadhav
+- Datasets: FER2013, IMDB, Kaggle Facial Expression Recognition
+
+## 📞 Contact & Support
+
+For issues, questions, or suggestions, please open an issue on GitHub.
+
+---
+
+**Last Updated**: February 2026
