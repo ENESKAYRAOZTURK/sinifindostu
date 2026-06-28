@@ -26,30 +26,25 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-def check_login():
-    if st.session_state["username"] == "admin" and st.session_state["password"] == "admin":
-        st.session_state["logged_in"] = True
-    else:
-        st.session_state["login_error"] = "Hatalı kullanıcı adı veya şifre!"
+def start_app():
+    st.session_state["app_started"] = True
 
-if "logged_in" not in st.session_state:
-    st.session_state["logged_in"] = False
+if "app_started" not in st.session_state:
+    st.session_state["app_started"] = False
 
-if not st.session_state["logged_in"]:
-    st.markdown("<br><br><br>", unsafe_allow_html=True)
+if not st.session_state["app_started"]:
+    st.markdown("<br>", unsafe_allow_html=True)
     col1, col2, col3 = st.columns([1,2,1])
     with col2:
         st.markdown("<p style='text-align: center;'><img src='https://upload.wikimedia.org/wikipedia/commons/c/cd/Teknofest_logo.svg' width='300'></p>", unsafe_allow_html=True)
         st.markdown("<h2 style='text-align: center; color: #E73A3A;'>Takım Adı: Teknolojik Canlar</h2>", unsafe_allow_html=True)
-        st.markdown("<h3 style='text-align: center;'>Sisteme Giriş</h3>", unsafe_allow_html=True)
+        st.markdown("<h3 style='text-align: center;'>Sınıfın Dostu Uygulamasına Hoş Geldiniz!</h3>", unsafe_allow_html=True)
         
-        with st.form("login_form"):
-            st.text_input("Kullanıcı Adı", key="username")
-            st.text_input("Şifre", type="password", key="password")
-            submit = st.form_submit_button("Giriş Yap", on_click=check_login)
-            
-        if st.session_state.get("login_error"):
-            st.error(st.session_state["login_error"])
+        st.info("Bu sistem, sınıftaki öğrencilerin duygu, yaş ve cinsiyetini gerçek zamanlı analiz eder. " 
+                "Olumsuz duygulara sahip öğrenciler ile olumlu duygulara sahip öğrencileri bir araya getirerek "
+                "sosyal kaynaşma etkinlikleri planlar. Sistemi başlatmak için aşağıdaki butona tıklayın.")
+                
+        st.button("Sistemi Başlat", on_click=start_app, use_container_width=True)
 else:
     # Sidebar
     st.sidebar.title("🛠️ Ayarlar")
@@ -137,12 +132,51 @@ else:
                     'dominant_emotion': stats['dominant_emotion']
                 }
                 record.update(stats['emotion_counts'])
-                st.session_state['history'].append(record)
+                # Simulate Student Grouping Activity for this frame
+            import random
+            activity_plan = "Etkinlik Planlanmadı"
+            neg_emotions = sum(stats['emotion_counts'].get(e, 0) for e in ['Kızgın', 'Korku', 'Üzgün', 'İğrenme', 'Şaşırmış']) # includes negative/stress
+            pos_emotions = sum(stats['emotion_counts'].get(e, 0) for e in ['Mutlu', 'Doğal'])
+            
+            if neg_emotions > 0 and pos_emotions > 0:
+                # We have both groups, plan an activity
+                neg_ids = random.sample(range(1, 20), neg_emotions) if neg_emotions <= 19 else random.sample(range(1, 40), neg_emotions)
+                pos_ids = random.sample(range(20, 40), pos_emotions) if pos_emotions <= 20 else random.sample(range(40, 80), pos_emotions)
+                
+                # Create mixed groups of 2 to 5 people
+                groups = []
+                all_students = []
+                for n_id in neg_ids:
+                    all_students.append((n_id, 'Olumsuz'))
+                for p_id in pos_ids:
+                    all_students.append((p_id, 'Olumlu'))
+                
+                random.shuffle(all_students)
+                
+                current_group = []
+                for student in all_students:
+                    current_group.append(student[0])
+                    if len(current_group) >= random.randint(3, 5) or student == all_students[-1]:
+                        if len(current_group) >= 2:
+                            groups.append(current_group)
+                            current_group = []
+                
+                if not groups and len(current_group) > 0:
+                    groups = [current_group]
+                
+                group_strings = [f"Grup {i+1} (Öğrenci {', '.join(map(str, g))})" for i, g in enumerate(groups)]
+                plan_desc = f"{neg_ids[0]} nolu öğrenci ile {pos_ids[0]} nolu öğrenci için bir etkinlik planlandı: Olumsuz ve olumlu duygu içeren öğrenciler {len(groups)} gruba (2-5 kişi) ayrıldı. [" + " | ".join(group_strings) + "]"
+                activity_plan = plan_desc
+            
+            record['etkinlik_plani'] = activity_plan\n            st.session_state['history'].append(record)
             
             # Update UI
             kisi_sayisi_metric.metric("👥 Toplam Kişi", stats['person_count'])
-            ortalama_yas_metric.metric("🎂 Ortalama Yaş", f"{stats['avg_age']}" if stats['person_count'] > 0 else "-")
+            ortalama_yas_metric.metric("�� Ortalama Yaş", f"{stats['avg_age']}" if stats['person_count'] > 0 else "-")
             hakim_duygu_metric.metric("🎭 Hakim Duygu", stats['dominant_emotion'])
+            
+            if record.get('etkinlik_plani') and record['etkinlik_plani'] != "Etkinlik Planlanmadı":
+                st.success(f"🎈 **Sosyal Etkinlik Planı:** {record['etkinlik_plani']}")
         
             # Negative Emotion Alert (>50%)
             if stats['person_count'] > 0:
@@ -191,7 +225,43 @@ else:
                     }
                     # Add emotion counts to record
                     record.update(stats['emotion_counts'])
-                    st.session_state['history'].append(record)
+                    # Simulate Student Grouping Activity for this frame
+            import random
+            activity_plan = "Etkinlik Planlanmadı"
+            neg_emotions = sum(stats['emotion_counts'].get(e, 0) for e in ['Kızgın', 'Korku', 'Üzgün', 'İğrenme', 'Şaşırmış']) # includes negative/stress
+            pos_emotions = sum(stats['emotion_counts'].get(e, 0) for e in ['Mutlu', 'Doğal'])
+            
+            if neg_emotions > 0 and pos_emotions > 0:
+                # We have both groups, plan an activity
+                neg_ids = random.sample(range(1, 20), neg_emotions) if neg_emotions <= 19 else random.sample(range(1, 40), neg_emotions)
+                pos_ids = random.sample(range(20, 40), pos_emotions) if pos_emotions <= 20 else random.sample(range(40, 80), pos_emotions)
+                
+                # Create mixed groups of 2 to 5 people
+                groups = []
+                all_students = []
+                for n_id in neg_ids:
+                    all_students.append((n_id, 'Olumsuz'))
+                for p_id in pos_ids:
+                    all_students.append((p_id, 'Olumlu'))
+                
+                random.shuffle(all_students)
+                
+                current_group = []
+                for student in all_students:
+                    current_group.append(student[0])
+                    if len(current_group) >= random.randint(3, 5) or student == all_students[-1]:
+                        if len(current_group) >= 2:
+                            groups.append(current_group)
+                            current_group = []
+                
+                if not groups and len(current_group) > 0:
+                    groups = [current_group]
+                
+                group_strings = [f"Grup {i+1} (Öğrenci {', '.join(map(str, g))})" for i, g in enumerate(groups)]
+                plan_desc = f"{neg_ids[0]} nolu öğrenci ile {pos_ids[0]} nolu öğrenci için bir etkinlik planlandı: Olumsuz ve olumlu duygu içeren öğrenciler {len(groups)} gruba (2-5 kişi) ayrıldı. [" + " | ".join(group_strings) + "]"
+                activity_plan = plan_desc
+            
+            record['etkinlik_plani'] = activity_plan\n            st.session_state['history'].append(record)
                 
                     # Limit history to prevent OOM
                     if len(st.session_state['history']) > 5000:
