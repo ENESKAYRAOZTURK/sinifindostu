@@ -168,7 +168,8 @@ else:
                 plan_desc = f"{neg_ids[0]} nolu öğrenci ile {pos_ids[0]} nolu öğrenci için bir etkinlik planlandı: Olumsuz ve olumlu duygu içeren öğrenciler {len(groups)} gruba (2-5 kişi) ayrıldı. [" + " | ".join(group_strings) + "]"
                 activity_plan = plan_desc
             
-            record['etkinlik_plani'] = activity_plan\n            st.session_state['history'].append(record)
+                record['etkinlik_plani'] = activity_plan
+                st.session_state['history'].append(record)
             
             # Update UI
             kisi_sayisi_metric.metric("👥 Toplam Kişi", stats['person_count'])
@@ -261,11 +262,12 @@ else:
                 plan_desc = f"{neg_ids[0]} nolu öğrenci ile {pos_ids[0]} nolu öğrenci için bir etkinlik planlandı: Olumsuz ve olumlu duygu içeren öğrenciler {len(groups)} gruba (2-5 kişi) ayrıldı. [" + " | ".join(group_strings) + "]"
                 activity_plan = plan_desc
             
-            record['etkinlik_plani'] = activity_plan\n            st.session_state['history'].append(record)
+                record['etkinlik_plani'] = activity_plan
+                st.session_state['history'].append(record)
                 
-                    # Limit history to prevent OOM
-                    if len(st.session_state['history']) > 5000:
-                        st.session_state['history'].pop(0)
+                # Limit history to prevent OOM
+                if len(st.session_state['history']) > 5000:
+                    st.session_state['history'].pop(0)
     
                 # Update UI
                 kisi_sayisi_metric.metric("👥 Toplam Kişi", stats['person_count'])
