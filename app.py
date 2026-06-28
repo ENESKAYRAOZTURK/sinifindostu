@@ -5,12 +5,13 @@ import streamlit as st
 import cv2
 import numpy as np
 import pandas as pd
+from datetime import datetime
 from surveillance_system import SurveillanceSystem
 
 # Page Configuration
 st.set_page_config(
-    page_title="Akıllı Güvenlik Sistemi",
-    page_icon="🛡️",
+    page_title="Sınıfın Dostu",
+    page_icon="🤖",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -29,11 +30,34 @@ st.sidebar.title("🛠️ Ayarlar")
 st.sidebar.markdown("---")
 camera_index = st.sidebar.selectbox("Kamera Seçimi", options=[0, 1, 2], index=0)
 sensitivity = st.sidebar.slider("Hassasiyet (Düşük = Daha Kolay Tanıma)", 1, 10, 3)
-st.sidebar.info("Geliştirici: Enes\nProje: TEKNOFEST 2026")
+
+# Analysis Export Section
+st.sidebar.markdown("---")
+st.sidebar.subheader("📈 Veri Analizi")
+if 'history' not in st.session_state:
+    st.session_state['history'] = []
+
+if st.sidebar.button("🗑️ Veriyi Sıfırla"):
+    st.session_state['history'] = []
+    st.sidebar.success("Veri sıfırlandı!")
+
+if st.session_state['history']:
+    df_history = pd.DataFrame(st.session_state['history'])
+    csv = df_history.to_csv(index=False).encode('utf-8')
+    st.sidebar.download_button(
+        label="📥 Analizi İndir (CSV)",
+        data=csv,
+        file_name=f"analiz_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv",
+        mime='text/csv',
+    )
+    st.sidebar.info(f"Kayıtlı Veri: {len(st.session_state['history'])} kare")
+
+st.sidebar.markdown("---")
+st.sidebar.info("Geliştirici: Enes\nProje: Sınıfın Dostu")
 
 # Main Title
-st.title("🛡️ Akıllı Güvenlik ve Sosyal Analiz Sistemi")
-st.markdown("### TEKNOFEST İnsanlık Yararına Teknoloji")
+st.title("🤖 Sınıfın Dostu")
+st.markdown("### Duygu ve Sosyal Analiz Sistemi")
 
 # Initialize System
 @st.cache_resource
@@ -50,8 +74,8 @@ except Exception as e:
 col1, col2 = st.columns([2, 1])
 
 with col1:
-    st.subheader("📡 Canlı Kamera Akışı")
-    run_camera = st.checkbox("Kamerayı Başlat", value=True)
+    st.subheader("🎥 Sınıf Gözlem Ekranı")
+    run_camera = st.checkbox("Gözlemi Başlat", value=True)
     video_placeholder = st.empty()
 
 with col2:
@@ -82,11 +106,41 @@ while run_camera:
         processed_frame, stats = system.detect(frame, min_neighbors=sensitivity)
         video_placeholder.image(processed_frame, channels="BGR", use_column_width=True)
         
+        # Record history
+        if stats['person_count'] > 0:
+            record = {
+                'timestamp': datetime.now().strftime('%H:%M:%S'),
+                'person_count': stats['person_count'],
+                'avg_age': stats['avg_age'],
+                'dominant_emotion': stats['dominant_emotion']
+            }
+            # Add emotion counts to record
+            record.update(stats['emotion_counts'])
+            st.session_state['history'].append(record)
+            
+            # Limit history to prevent OOM
+            if len(st.session_state['history']) > 5000:
+                st.session_state['history'].pop(0)
+
         # Update UI
         kisi_sayisi_metric.metric("👥 Toplam Kişi", stats['person_count'])
         ortalama_yas_metric.metric("🎂 Ortalama Yaş", f"{stats['avg_age']}" if stats['person_count'] > 0 else "-")
         hakim_duygu_metric.metric("🎭 Hakim Duygu", stats['dominant_emotion'])
         
+        # Negative Emotion Alert (>50%)
+        if stats['person_count'] > 0:
+            negative_emotions = ['Kızgın', 'Korku', 'Üzgün']
+            neg_count = sum(stats['emotion_counts'].get(emo, 0) for emo in negative_emotions)
+            neg_percent = (neg_count / stats['person_count']) * 100
+            
+            if neg_percent > 50:
+                st.warning(f"⚠️ **DİKKAT! Sınıf Mutsuz!** (Olumsuz Duygu: %{neg_percent:.1f})")
+                st.markdown(f"""
+                    <div style='background-color: #ff4b4b; padding: 10px; border-radius: 5px; color: white; border-left: 5px solid #8B0000;'>
+                        <strong>Sınıf Durumu:</strong> Çoğunluk (%{neg_percent:.1f}) şu an olumsuz duygular içinde.
+                    </div>
+                """, unsafe_allow_html=True)
+
         df_emotions = pd.DataFrame.from_dict(stats['emotion_counts'], orient='index', columns=['Sayı'])
         chart_placeholder.bar_chart(df_emotions)
     else:

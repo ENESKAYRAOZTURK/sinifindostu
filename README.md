@@ -3,9 +3,9 @@
 ![OpenCV](https://img.shields.io/badge/OpenCV-27338e?style=flat&logo=opencv&logoColor=white)
 ![Keras](https://img.shields.io/badge/Keras-D00000?style=flat&logo=keras&logoColor=white)
 
-# Deep Surveillance Monitor - Facial Emotion, Age & Gender Recognition System
+# Sınıfın Dostu - Sınıf Duygu, Yaş ve Cinsiyet Analiz Sistemi
 
-A comprehensive computer vision system for detecting emotion, age, and gender of people in images, videos, or real-time webcam feeds. This system leverages deep learning models trained on large-scale facial datasets to provide accurate facial attribute recognition.
+Sınıftaki kişilerin duygu, yaş ve cinsiyetlerini gerçek zamanlı olarak takip eden ve sınıfın genel duygu durumunu analiz eden yapay zeka destekli bir sistemdir.
 
 ## 🎯 Features
 

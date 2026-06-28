@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Sınıfın Dostu
+Comment=Sınıfın Duygu ve Analiz Sistemi
+Exec=/home/enes/Desktop/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System-master/run_app.sh
+Icon=/home/enes/Desktop/Deep-Surveillance-Monitor-Facial-Emotion-Age-Gender-Recognition-System-master/icon.png
+Terminal=false
+Categories=Utility;Application;

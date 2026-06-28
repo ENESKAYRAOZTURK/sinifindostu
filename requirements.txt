@@ -1,4 +1,7 @@
-keras
+streamlit
+opencv-python-headless
 numpy
-opencv-python
-dlib
+tensorflow
+tf-keras
+pandas
+keras
